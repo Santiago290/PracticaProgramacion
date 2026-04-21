@@ -1,0 +1,33 @@
+@model IEnumerable<PracticaProgramacion.Models.ProductosCredito>
+
+@{
+    ViewData["Title"] = "Productos de Crédito";
+}
+
+<h1>Listado de Productos de Crédito</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>TEA (%)</th>
+            <th>Comisión (%)</th>
+            <th>Rango de Meses</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var producto in Model)
+        {
+            <tr>
+                <td>@producto.Nombre</td>
+                <td>@producto.Tea</td>
+                <td>@producto.ComisionPct</td>
+                <td>@producto.MinMeses - @producto.MaxMeses</td>
+                <td>
+                    <a href="@Url.Action("Simular", "Listado", new { id = producto.Id })" class="btn btn-primary">Simular</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
